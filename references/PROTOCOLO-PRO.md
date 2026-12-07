@@ -142,3 +142,9 @@ tocar el video. Después se ejecuta de corrido.
 - [ ] Tarjetas fuera de la cara y de la zona de UI (arriba 220, abajo 480, derecha 120 px).
 - [ ] −14 LUFS ±1, pico ≤ −1 dBFS, `yuv420p`, 1080×1920, 30 fps.
 - [ ] Revisión adversarial corrida; críticos y altos corregidos.
+- [ ] Cada marca nombrada en pantalla lleva su logo real (verificado renderizando); ninguna con ícono genérico.
+- [ ] La última palabra está completa, con ≥ 0.18 s de aire, y la última frase cierra la idea.
+- [ ] Ninguna pausa > 0.35 s entre frases, salvo las justificadas y anotadas.
+- [ ] Ningún texto agregado < 36 px de alto (lienzo de 1080) ni sellos de fecha de relleno.
+- [ ] Nombres de producto verificados en su fuente y cortes junto a cada nombre propio escuchados.
+- [ ] Si hubo stock premium: la entrega lista qué descargar a mano (título, enlace, momento del video).
