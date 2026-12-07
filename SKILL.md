@@ -152,6 +152,8 @@ El b-roll es la herramienta #1 de retención. Genera SOLO lo que no existe:
    - Re-transcribe el render final: ¿quedó alguna muletilla/repetición? ¿se cortó una palabra?
    - `silencedetect`: 0 silencios largos. `volumedetect`: sin clipping (max < 0 dB).
    - Revisa 3–4 frames: ¿subtítulos dentro de safe zones? ¿algún plano >4 s sin cambio?
+   - **Reglas de todo video:** logo real en cada marca nombrada; última palabra completa con ≥ 0.18 s de aire y la
+     idea cerrada; ninguna pausa > 0.35 s sin justificar; ningún texto agregado < 36 px.
    - **Revisión adversarial** por un agente independiente (7 dimensiones, incluida **veracidad**:
      ¿el hook contradice la historia? ¿algún gráfico afirma algo que el creador no dijo?) →
      `references/PROTOCOLO-PRO.md`. Corrige en versión nueva y re-audita.
@@ -167,6 +169,32 @@ El b-roll es la herramienta #1 de retención. Genera SOLO lo que no existe:
 - Lo mejor del video va al hook; lo segundo mejor, al final. El medio sostiene con loops.
 - Efectos al servicio de la retención: si un efecto no evita un swipe, sobra.
 - Verifica re-transcribiendo el final. Siempre.
+
+## Reglas de todo video (7-dic-2026)
+Valen para cada short que salga de esta skill. Si una fase de arriba pide algo más laxo, mandan estas.
+1. **Logos reales.** Toda marca o producto nombrado en pantalla (tarjeta, lista, dato de apoyo) lleva su logo real
+   (simple-icons, `@lobehub/icons-static-svg` o el brand kit oficial), verificado renderizando. Un ícono genérico o un
+   emoji en lugar de la marca es falla; lo que no es marca lleva un ícono de concepto. Sigue prohibido usar logos o
+   personajes de terceros como decoración.
+2. **Gancho a una industria.** Quien lo ve probablemente nunca te ha visto: el gancho le habla primero a una industria
+   (restauranteros, inmobiliarias, clínicas…), no a un nicho estrecho, y en 3 s dice qué gana si se queda.
+3. **Inicio y cierre completos.** Arranca con la idea puesta y termina con la idea cerrada y la última palabra completa:
+   el corte final cae cuando la voz ya bajó al silencio, con 0.18 s o más de aire. Nunca termina en «y», «de», «que» ni
+   a media lista.
+4. **Sin pausas muertas.** Toda pausa de más de 0.35 s entre frases se corta (`cortar_silencios.py --dur 0.35`), salvo
+   una justificada (golpe dramático, remate) que se anota. Nunca se recorta una palabra para pasar el umbral: el corte
+   va al valle de energía.
+5. **Sin textos chiquitos de relleno.** Nada de sellos de fecha ni subtítulos de adorno («Mi top 3 · oct 2026»). Todo
+   texto agregado mide 36 px o más de alto en el lienzo de 1080; lo que no merece ese tamaño, no va. No cuentan las
+   capturas reales, el @usuario ni el crédito de un clip ajeno.
+6. **B-roll en cada ejemplo.** Cuando el ponente pone un ejemplo, se ve. Orden: material real del negocio (la pantalla,
+   el producto, tu archivo de fotos y videos) → tu banco de material → stock con licencia → generado con IA (Fase 6).
+7. **Corrige lo que se dijo mal.** Si el ponente dice mal un nombre de producto o marca, el subtítulo y el gráfico lo
+   escriben bien (verificado en la fuente oficial) y la palabra mocha se corta o se tapa. Escucha cada corte que cae
+   junto a un nombre propio (±1 s): medir no es oír.
+8. **Stock premium, a mano.** Si tienes suscripción de stock premium (Envato u otra), busca ahí primero (su buscador o
+   su MCP) antes del stock gratuito o de generar, y **descarga a mano**: sus términos prohíben descargar con bots o
+   scripts. La entrega lista qué descargar: título, enlace y para qué momento del video.
 
 ## Animaciones avanzadas (opcional, Remotion)
 Para motion graphics complejos (contadores animados, gráficas, escenas componibles y plantillas
